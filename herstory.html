@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如果历史由她书写 | Take Back Our Microphone</title>
+  <link rel="stylesheet" href="style.css?v=folio3">
+  <link rel="stylesheet" href="herstory.css?v=folio3">
+  <link rel="stylesheet" href="playbill.css?v=folio3">
+  <link rel="stylesheet" href="chapters.css?v=folio3">
+  <script defer src="people.js?v=folio3"></script>
+  <script defer src="stories.js?v=folio3"></script>
+  <script defer src="herstory.js?v=folio3"></script>
+</head>
+<body class="chapter">
+<header class="top">
+  <div class="brand"><strong>SIX</strong><span aria-hidden="true"></span> TAKE BACK OUR MIC</div>
+  <nav aria-label="主导航"><a id="return-link" href="index.html#herstory">← 返回主页</a></nav>
+</header>
+<main class="wrap rewrite">
+  <header class="rewrite-intro">
+    <p class="eyebrow" lang="en">REWRITE HERSTORY</p>
+    <h1>如果历史由她书写</h1>
+  </header>
+  <section aria-labelledby="peel-title">
+    <div class="act-head"><h2 id="peel-title"><span>Ⅰ</span> 揭开历史标签</h2>
+      <button type="button" id="reset-seals" hidden>重新贴上标签 ↺</button>
+    </div>
+    <p class="tip">拖走标签或点击画像，选择一位王后。<span id="progress" role="status"></span></p>
+    <div id="gallery"></div>
+  </section>
+  <section id="voices" hidden aria-labelledby="voice-title">
+    <div class="act-head"><h2 id="voice-title"><span>Ⅱ</span> 同一个她，三种叙述</h2>
+    </div>
+    <div class="voice-panel">
+      <div class="stage-portrait">
+        <img id="stage-photo" alt="">
+        <div><h3 id="voice-name" lang="en"></h3><span id="voice-zh"></span><p id="voice-line" lang="en"></p></div>
+      </div>
+      <div class="voices-copy">
+        <div id="perspectives" role="group" aria-label="选择叙述视角">
+          <button type="button"><span>HISTORY</span>历史中的她</button>
+          <button type="button"><span>MUSICAL</span>舞台上的她</button>
+          <button type="button"><span>HERSTORY</span>她的自述</button>
+        </div>
+        <article id="account" aria-live="polite">
+          <p id="origin"></p>
+          <p id="english" lang="en"></p>
+          <p id="translation"></p>
+          <a id="evidence" href="#" target="_blank" rel="noopener"></a>
+        </article>
+        <div class="read-next">
+          <a id="bio-link">人物生平与赏析 ↗</a>
+          <a href="#studio">改写她的故事 ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="studio" hidden aria-labelledby="studio-title">
+    <div class="act-head"><h2 id="studio-title"><span>Ⅲ</span> 把麦克风交给你</h2></div>
+    <div class="studio-layout">
+      <div class="desk">
+        <p id="old-line" lang="en">She was Henry VIII’s <span></span> wife.</p>
+        <button class="quiz-start" type="button" id="erase">擦去这句话，重新落笔 →</button>
+        <div id="write" hidden>
+          <p class="tip">选取身份词，或直接在下方改写。用空格分隔身份词，中英文都可以。</p>
+          <div id="keywords" role="group" aria-label="可选身份词"></div>
+          <label for="identities">她的身份</label>
+          <input id="identities" maxlength="52" autocomplete="off">
+          <label for="line">她的第一句话</label>
+          <textarea id="line" rows="3" maxlength="90"></textarea>
+          <div class="read-next">
+            <button id="save" type="button" class="quiz-start">保存海报 ↓</button>
+            <button id="restore" type="button">恢复示例</button>
+          </div>
+          <p class="caption" id="save-status" role="status">海报仅在你的设备上生成。</p>
+        </div>
+      </div>
+      <canvas id="poster" width="1200" height="1500" role="img" aria-label="人物演唱会海报预览"></canvas>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* Shared reading pages */
+.chapter { min-height:100svh }
+.chapter .top { position:sticky; top:0; z-index:10 }
+.chapter .top a { color:var(--gold) }
+.chapter main :focus-visible { outline-color:var(--gold) }
+.chapter #detail,.chapter #court {
+  color:var(--ink);
+  margin:clamp(20px,4vw,52px) auto 60px;
+  max-height:none;
+  box-shadow:var(--shadow);
+  overflow:clip;
+}
+.chapter #detail { width:min(850px,calc(100% - 40px)); background:linear-gradient(150deg,#321940,#1e102a 40%) }
+.chapter #detail-body { max-height:none; overflow:visible; padding-block:clamp(26px,4vw,52px) }
+.chapter #detail-title { margin:0 0 25px; line-height:1.05 }
+.chapter #detail-body img { box-shadow:0 16px 30px #12061b66; max-height:min(55svh,490px) }
+.chapter #detail-body .portrait { max-height:385px }
+.chapter #detail .lyric-notes { padding-block:24px; margin-bottom:18px }
+.chapter #detail .biography-more { border-top:1px solid var(--rim); padding-top:16px }
+.chapter #court { width:min(1220px,calc(100% - 48px)) }
+.chapter #court .court-scroll { max-height:none; overflow:visible }
+#court-title { margin:0; font-size:clamp(25px,3vw,36px); line-height:1.3; font-weight:500 }
+#court .court-head { padding:22px 26px }
+#court .court-head .eyebrow { color:var(--gold) }
+#court #constellation { height:clamp(440px,57svh,650px) }
+#court .court-directory { max-height:840px }
+#court .court-directory button { flex-shrink:0 }
+#court .connections { overflow:hidden }
+#court .focus-person:focus { outline:none }
+#court .court-sources { padding:20px 24px }
+
+/* A spread in the programme */
+#herstory .heading { flex-direction:row; align-items:end }
+.book-stage {
+  display:grid; place-items:center; isolation:isolate; gap:clamp(18px,3vw,34px);
+  overflow:hidden; padding:clamp(30px,5vw,62px) 0 clamp(22px,3vw,40px);
+  color:#fbedff; border-radius:18px; box-shadow:var(--shadow); text-decoration:none;
+  background:radial-gradient(ellipse at 50% 24%,#784784 0%,#4b265b 40%,#20102f 90%);
+}
+.book-stage > span { letter-spacing:.16em; font-size:clamp(15px,1.5vw,19px) }
+.manuscript {
+  display:flex; position:relative; background:#5b3041; border:3px solid #be945c;
+  border-radius:2% 2% 3% 3%; width:min(78%,700px); aspect-ratio:2.36;
+  box-shadow:0 4px #43182b,0 10px 0 -2px #492333,0 28px 44px #140520ad;
+  padding:1%; container-type:inline-size;
+}
+.leaf {
+  display:flex; width:50%; flex-direction:column; align-items:center; justify-content:center;
+  gap:1.7cqw; color:#603a31; border-radius:3% 10% 0 4%;
+  box-shadow:0 3px #ae8a65,0 5px #fce9bc,0 7px #b68c66;
+  background:linear-gradient(90deg,#d5ac76,#f8e5bb 7%,#ffefcf 60%,#f7e3bf 85%,#ac8259);
+  outline:1px solid #94714470; outline-offset:-1.6cqw;
+}
+.leaf span { font-size:2cqw; letter-spacing:.25em }
+.leaf i { font-size:6.2cqw; line-height:1.2; transition:opacity .6s,transform .6s }
+.leaf.future {
+  border-radius:10% 3% 4% 0; color:#622177;
+  background:repeating-linear-gradient(transparent 0 3.2cqw,#aa72953d 3.2cqw calc(3.2cqw + 1px)),
+    linear-gradient(90deg,#b99477,#fff0dc 12%,#fff7eb 80%,#ecd5bf);
+}
+.book-mic {
+  position:absolute; height:71%; top:15%; left:50%; transform:translateX(-50%) rotate(7deg);
+  filter:drop-shadow(2px 6px 5px #350f344a); transition:transform .45s;
+}
+.book-stage:is(:hover,:focus-visible) .book-mic { transform:translate(-50%,-5%) rotate(-6deg) scale(1.06) }
+.book-stage:is(:hover,:focus-visible) .past i { opacity:.25 }
+.book-stage:is(:hover,:focus-visible) .future i { transform:scale(1.12); text-decoration:underline; text-underline-offset:.13em }
+@media(max-width:960px) {
+  #site-content .top nav { gap:clamp(10px,1.6vw,17px) }
+  #site-content .top .brand { letter-spacing:.08em }
+}
+@media(max-width:760px) {
+  #site-content .top nav { font-size:clamp(13px,3.15vw,16px); width:100%; gap:6px; overflow-x:auto; scrollbar-width:none }
+  #site-content .top nav a { flex:none }
+  #herstory .heading h2 { font-size:clamp(22px,6vw,32px) }
+  #herstory .heading { gap:10px; flex-wrap:wrap }
+  #herstory .quiz-start { font-size:14px; padding:8px 14px }
+  .manuscript { width:90%; aspect-ratio:2.05; padding:1.6% }
+  .leaf span { font-size:2.6cqw }
+  .leaf i { font-size:6.7cqw }
+  .book-mic { height:60%; top:20% }
+  .chapter #detail,.chapter #court { width:calc(100% - 20px); margin:12px auto 24px }
+  #court #constellation { height:415px }
+  #court .court-head { padding:16px }
+  #court #person-options button { white-space:nowrap }
+  #court .relation { font-size:14px }
+  .chapter .top { padding-inline:12px }
+  .chapter .top nav { font-size:14px }
+}
+@media(max-width:420px) {
+  #site-content .top { padding-inline:10px }
+  #site-content .top nav { font-size:clamp(12px,3.18vw,13px); gap:3px }
+  .chapter .brand { font-size:10px; gap:5px; letter-spacing:.04em }
+  .chapter .brand strong { font-size:22px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .book-mic,.leaf i { transition:none }
+}

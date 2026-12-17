@@ -1,0 +1,95 @@
+/* The printed artwork, ink and editable areas share one coordinate system. */
+.souvenir { width:min(96%,1100px); margin-inline:auto; color:var(--plum) }
+.ticket-face {
+  position:relative; container-type:inline-size; aspect-ratio:2014 / 781;
+  transform:rotate(-1.5deg);
+}
+#ticket-art {
+  display:block; width:100%; height:auto; pointer-events:none;
+  filter:drop-shadow(1px 12px 10px #391a5138);
+}
+#ticket-ink { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.return-ticket {
+  position:absolute; inset:2% 37.5% 1.5% 1%; border-radius:5% 0 0 5%;
+  transition:box-shadow .25s;
+}
+.return-ticket:is(:hover,:focus-visible) { box-shadow:inset 0 0 4cqw #ffd69d42 }
+.souvenir .return-ticket:focus-visible { outline:3px solid var(--gold); outline-offset:-5px }
+#ticket-enlarge { display:none }
+#ticket-stub label {
+  position:absolute; display:block; left:var(--x); top:var(--y);
+  width:var(--w); height:var(--h);
+}
+#ticket-stub label span {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+#ticket-fields :is(input,textarea) {
+  display:block; min-width:0; width:100%; margin:0; border:0;
+  font-family:var(--site-font); resize:none; color-scheme:light;
+}
+#ticket-stub :is(input,textarea) {
+  height:100%; padding:0 .55cqw; border-radius:0;
+  font-size:clamp(16px,1.97cqw,22px); line-height:1.2;
+  background:transparent; color:transparent; caret-color:var(--plum);
+  cursor:text; outline:none; box-shadow:none; overflow:hidden;
+}
+#ticket-stub textarea { padding-block:.35cqw; font-size:clamp(16px,1.7cqw,19px) }
+#ticket-stub :is(input,textarea):hover { box-shadow:inset 0 0 0 2px #7a3a9b66 }
+#ticket-stub :is(input,textarea):focus {
+  color:var(--plum); background:#fff9fb; overflow:auto;
+  box-shadow:0 0 0 2px var(--gold),0 0 14px #ffda9188;
+}
+.ticket-actions {
+  display:flex; justify-content:center; flex-wrap:wrap; gap:12px 20px;
+  margin-top:clamp(30px,4.5vw,58px);
+}
+.ticket-actions button,#ticket-dialog button {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  border:0; min-height:44px; cursor:pointer;
+}
+.ticket-actions svg {
+  width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+#ticket-edit {
+  color:#421556; border:1px solid #5c356b75; background:#f5e7fd40;
+  border-radius:30px; padding:8px 22px;
+}
+#ticket-edit:hover { background:#fff6ff80 }
+#ticket-save:disabled { opacity:.65; cursor:wait }
+#ticket-status { text-align:center; font-size:15px; margin:14px 0 0; min-height:1.6em }
+#ticket-status a { color:var(--berry); text-underline-offset:3px }
+#ticket-dialog {
+  color:var(--plum); background:linear-gradient(135deg,#fff9f3,#f3e6fa);
+  border:1px solid #fff9; border-radius:20px; width:min(480px,calc(100% - 28px));
+  padding:clamp(18px,4vw,30px); max-height:90dvh; overflow-y:auto;
+  box-shadow:0 24px 70px #21052d59; overscroll-behavior:contain;
+}
+html:has(#ticket-dialog[open]) { overflow:hidden }
+.ticket-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+#ticket-heading { font-weight:500; font-size:28px }
+#ticket-close { color:var(--plum); background:none; font-size:30px; width:42px; line-height:1 }
+#ticket-editor #ticket-fields {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; margin:16px 0 22px;
+}
+#ticket-editor label { display:block; color:var(--berry); font-size:16px }
+#ticket-editor label:nth-child(-n+2),#ticket-editor label:last-child { grid-column:1/-1 }
+#ticket-editor :is(input,textarea) {
+  margin-top:3px; border:1px solid #70478347; border-radius:8px; padding:7px 10px;
+  font-size:19px; line-height:1.35; color:var(--plum); background:#ffffffe0;
+}
+#ticket-editor :is(input,textarea):focus { outline:2px solid var(--berry); outline-offset:1px }
+#ticket-done { width:100% }
+@media(max-width:860px), (pointer:coarse) {
+  #ticket-stub #ticket-fields { display:none }
+  #ticket-enlarge {
+    display:block; position:absolute; inset:2% 1% 1.5% 62.5%;
+    background:none; border:0; outline-color:var(--gold);
+  }
+}
+@media(max-width:480px) {
+  .ticket-face { transform:none }
+  .ticket-actions { gap:10px }
+  .ticket-actions button,#ticket-edit { gap:6px; padding-inline:14px; font-size:16px }
+  .ticket-actions svg { width:17px; height:17px }
+}

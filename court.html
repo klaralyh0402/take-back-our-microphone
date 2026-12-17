@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人物关系网 | Take Back Our Microphone</title>
+  <link rel="stylesheet" href="style.css?v=voices1">
+  <link rel="stylesheet" href="court.css?v=voices1">
+  <link rel="stylesheet" href="playbill.css?v=voices1">
+  <link rel="stylesheet" href="chapters.css?v=voices1">
+  <link rel="stylesheet" href="atlas.css?v=folio1">
+  <script defer src="people.js?v=voices1"></script>
+  <script defer src="tudors.js?v=voices1"></script>
+  <script defer src="cameos.js?v=voices1"></script>
+  <script defer src="court.js?v=folio1"></script>
+</head>
+<body class="chapter">
+<header class="top">
+  <div class="brand"><strong>SIX</strong><span aria-hidden="true"></span> TAKE BACK OUR MIC</div>
+  <nav aria-label="主导航"><a id="return-link" href="index.html#cast">← 返回人物与历史</a></nav>
+</header>
+<main id="court" class="wrap" aria-labelledby="court-title">
+  <header class="court-head">
+    <div><p class="eyebrow">THE TUDOR COURT · 1485 – 1603</p><h1 id="court-title">人物关系网</h1></div>
+    <div id="modes" role="group" aria-label="视图">
+      <button type="button" id="individual">个人关系</button>
+      <button type="button" class="overview-switch">全网</button>
+    </div>
+  </header>
+  <div class="court-scroll">
+    <div class="court-body">
+      <div class="connections">
+        <div class="court-tools">
+          <button type="button" id="court-back" disabled>← 上一位</button>
+          <div id="families" role="group" aria-label="关系类型"></div>
+        </div>
+        <div id="constellation" aria-live="polite"></div>
+        <div id="pages"></div>
+        <div id="notes"></div>
+      </div>
+      <aside class="court-directory">
+        <label for="person-search" id="directory-count">人物名录</label>
+        <input id="person-search" type="search" placeholder="搜索中文名或英文名" autocomplete="off">
+        <div id="person-options"></div>
+      </aside>
+    </div>
+    <details class="court-sources"><summary>关系与肖像来源</summary>
+      <p>收录都铎君主、王后、亲属、王位继承人与宫廷人物。关系按中心人物的视角标注，点击相连的头像可继续探索。</p>
+      <a href="https://www.royal.uk/tudors" target="_blank" rel="noopener">英国王室 · 都铎王朝</a> ·
+      <a href="https://www.hrp.org.uk/media/1231/teach045-claimantstoenglishthrone1562_familytree.pdf" target="_blank" rel="noopener">Historic Royal Palaces · 王位继承谱系</a> ·
+      <a href="https://www.hrp.org.uk/hampton-court-palace/history-and-stories/henry-viiis-children/" target="_blank" rel="noopener">亨利八世的子女</a>
+      <p>肖像包括后世摹本与推定画像，点开人物下方的肖像来源可查看原图。无可靠肖像的条目使用剪影。</p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* Tudor court directory and relationship explorer */
+.chapter main#court {
+  width:min(1260px,calc(100% - 64px)); margin:34px auto 54px;
+  background:transparent; border:0; box-shadow:none; overflow:visible; color:var(--plum);
+}
+.chapter #court .court-head {
+  background:transparent; padding:0; margin-bottom:24px; gap:18px; flex-wrap:wrap;
+  border:none; align-items:end;
+}
+#court .court-head .eyebrow { color:var(--berry); margin-bottom:6px }
+#court #court-title { font-size:clamp(34px,3.2vw,46px); font-weight:500; letter-spacing:.06em; line-height:1.2 }
+#modes { display:flex; border-radius:40px; padding:4px; background:#ffffff86; border:1px solid var(--hairline) }
+#modes button { color:var(--plum); font-size:16px; padding:7px 22px; background:none; border:0; border-radius:30px }
+#modes button[aria-pressed=true] { color:var(--ink); background:#391a4c; box-shadow:0 3px 8px #33184732 }
+#court :is(.court-head,.court-directory,.court-sources) :focus-visible { outline-color:var(--berry) }
+#court .court-body { grid-template-columns:clamp(236px,23vw,300px) minmax(0,1fr); gap:20px; align-items:stretch }
+#court .court-directory {
+  grid-area:1/1; background:#fffcffbc; max-height:none; border:1px solid #fff;
+  padding:20px 14px 15px; gap:14px; border-radius:18px; box-shadow:var(--shadow);
+}
+#court .court-directory label { font-size:20px; padding-inline:6px }
+#court #person-search {
+  border:1px solid #72507c45; color:var(--plum); color-scheme:light; border-radius:10px; font-size:16px;
+  background:white; padding:10px 15px;
+}
+#court #person-search::placeholder { color:#705777 }
+#court #person-options { scrollbar-color:#aa8db9 transparent; overscroll-behavior:auto }
+#court #person-options button {
+  color:var(--plum); gap:12px; border-radius:10px; padding:10px; margin-bottom:3px;
+  font-size:16px; line-height:1.25; transition:background .18s;
+}
+#court #person-options button:focus-visible { outline-offset:-2px }
+#court #person-options small { color:var(--subtle); font-size:16px }
+#court #person-options .cameo { width:44px; border-color:white; box-shadow:0 0 0 1px #b196baab }
+#court #person-options button:hover { background:#e9def39c; border-color:transparent }
+#court #person-options button[aria-pressed=true] { background:#402051; border-color:transparent; color:var(--ink) }
+#court #person-options button[aria-pressed=true] small { color:#f6dfac }
+#court #person-options button[aria-pressed=true] .cameo { border-color:var(--gold) }
+#court .connections {
+  border-radius:18px; box-shadow:var(--shadow); grid-area:1/2;
+  background:radial-gradient(ellipse 74% 56% at 50% 43%,#4b285f,#24132f 83%);
+  color:var(--ink); padding:0; min-width:0;
+}
+.court-tools { padding:16px 22px; border-bottom:1px solid #f8e5ff20; background:#1f0d2c59 }
+.court-tools button,#pages button { border-color:#f3e3ff45; background:#ffffff08 }
+.court-tools button:disabled { opacity:.43 }
+#families button { display:flex; align-items:center; gap:6px; padding:4px 14px }
+#families button:not(:first-child)::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+#court #constellation { height:clamp(454px,55svh,585px); margin:12px 18px 0 }
+#constellation::before { inset:8% 16%; border:1px dashed #ebd7ff30; pointer-events:none }
+#constellation::after { inset:24% 29%; border-color:#ffdc8b29 }
+#constellation .focus-person .cameo { width:clamp(88px,8vw,110px); box-shadow:0 0 0 4px #321044,0 0 0 5px #ffdf9699,0 0 44px #ffd57739 }
+#constellation .relation .cameo { width:clamp(62px,5.4vw,82px) }
+#constellation .relation { font-size:16px }
+#constellation .relation small { font-size:14px; letter-spacing:.05em }
+#constellation .relation small,#constellation .relation span:not(.cameo),#constellation .focus-person strong,#constellation .focus-person small { background:#30193fea; padding:2px 6px }
+#constellation .focus-person strong { font-weight:500; line-height:1.25 }
+#constellation .focus-person small { font-size:18px }
+#constellation .relation:focus-visible { outline:none }
+#constellation svg { opacity:.66; stroke-width:1.5 }
+#court #pages { padding:6px 18px 16px; font-size:15px }
+#court #notes {
+  padding:20px 26px; border-top:1px solid #ffffff2e; margin:0;
+  background:#16092166; color:#f1e9f6; line-height:1.8; font-size:16px;
+}
+#notes h2 { font-size:23px; font-weight:500; margin:0; color:white }
+#notes h2 small { color:#ddc4ec; font-size:20px; display:inline-block; margin-left:12px }
+#court #notes p { margin:6px 0 10px }
+#court #notes a { display:inline-block; margin-right:18px }
+#court #notes .open-profile { text-decoration:none; border:1px solid #ffdc8b60; padding:2px 12px; border-radius:30px }
+#court #notes .open-profile:hover { background:var(--gold); color:var(--plum) }
+#court .court-sources { padding:18px 4px; margin-top:12px; color:var(--subtle); border:0; font-size:15px }
+#court .court-sources a { color:var(--berry) }
+@media (max-width:1080px) {
+  .chapter main#court { width:calc(100% - 36px) }
+  #court .court-body { gap:14px }
+  .court-tools { padding:14px; gap:8px }
+  #families button { padding:4px 10px }
+}
+@media (max-width:880px) {
+  .chapter main#court { margin-top:22px }
+  #court .court-body { grid-template-columns:100%; gap:12px }
+  #court .connections { grid-area:2/1 }
+  #court .court-directory { grid-template-columns:auto minmax(0,1fr); padding:12px; gap:9px; border-radius:14px }
+  #court .court-directory label { font-size:16px; padding:0 }
+  #court #person-options { padding:0; scrollbar-width:none }
+  #court #person-options button { gap:8px; padding:6px 10px; margin:0; font-size:15px; white-space:nowrap }
+  #court #person-options .cameo { width:36px }
+  #court #person-options small { font-size:14px }
+  #court #person-search { padding:6px 10px }
+  #court .court-head .eyebrow { font-size:12px }
+  #modes button { padding:6px 15px; font-size:15px }
+}
+@media(max-width:650px){
+  .chapter main#court { width:calc(100% - 20px); margin-top:18px }
+  .chapter #court .court-head { gap:10px; margin:0 4px 16px }
+  #court #court-title { font-size:27px }
+  #modes { padding:3px }
+  #modes button { padding:5px 12px; font-size:14px }
+  #court .court-head .eyebrow { font-size:11px; letter-spacing:.08em }
+  #court .court-tools { display:grid; grid-template-columns:1fr; padding:10px; gap:9px; justify-items:center }
+  #court #court-back { border:0; background:none; padding:0; min-height:26px; color:var(--gold); font-size:14px }
+  #court #families { width:100%; justify-content:space-around; gap:3px }
+  #court #families button { padding:4px 8px; font-size:14px; min-height:32px }
+  #court #families button::before { display:none }
+  #court #constellation { margin:6px 5px 0; height:422px }
+  #constellation .relation .cameo { width:52px }
+  #constellation .focus-person .cameo { width:68px }
+  #constellation .relation { font-size:14px }
+  #constellation .focus-person strong { font-size:16px }
+  #constellation .focus-person small { font-size:15px }
+  #constellation .relation small { font-size:13px }
+  #constellation .relation small,#constellation .relation span:not(.cameo),#constellation .focus-person strong,#constellation .focus-person small { padding:1px 2px }
+  #court #notes { padding:16px }
+  #court #notes a { margin:4px 10px 3px 0 }
+  #court #pages { gap:6px; padding-inline:6px }
+  #court #pages button { font-size:14px; padding-inline:10px }
+}
+@media(prefers-reduced-motion:reduce){ #court #person-options button { transition:none } }

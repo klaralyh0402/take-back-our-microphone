@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Take Back Our Microphone | SIX</title><meta name="description" content="从歌词探索音乐剧 SIX 与六位都铎王后的历史。"><link rel="stylesheet" href="style.css?v=folio3"><script defer src="data.js"></script><link rel="stylesheet" href="court.css">
+<link rel="stylesheet" href="readings.css?v=folio3">
+  <link rel="stylesheet" href="playbill.css?v=ticket3">
+<link rel="stylesheet" href="ticket.css?v=1">
+<script defer src="ticket.js?v=1"></script>
+<script defer src="readings.js?v=folio3"></script>
+<link rel="stylesheet" href="chapters.css?v=folio3">
+<script defer src="people.js?v=folio3"></script>
+<script defer src="lyric-index.js?v=folio3"></script>
+<script defer src="app.js?v=folio3"></script></head><body>
+<div id="site-content">
+<header class="top">
+  <div class="brand"><strong>SIX</strong><span aria-hidden="true"></span> TAKE BACK OUR MIC</div>
+  <nav aria-label="主导航"><a href="#cast">人物与历史</a><a href="#history-map">历史地图</a><a href="#full-cloud">全剧词云</a><a href="#search">歌词检索</a><a href="#herstory">改写历史</a><a href="#quiz">小测试</a></nav>
+</header>
+<main id="home">
+<section class="hero wrap">
+  <div class="intro"><p class="eyebrow">音乐剧Six与都铎王朝</p><h1>TAKE BACK OUR<br><em>MICROPHONE</em></h1></div>
+  <div class="cover">
+    <div class="record" aria-hidden="true"></div>
+    <div class="cover-art">
+      <img src="photos/Six_Album_Pic.webp" alt="SIX 音乐剧专辑封面" width="640" height="388">
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="cast">
+  <div class="heading">
+    <div><p class="eyebrow">ON STAGE &amp; IN HISTORY</p><h2>人物与历史</h2></div><p lang="en">from Wikipedia, translated by DeepL</p></div><div class="cast-experience"><div class="cast-controls">
+<button class="lottery" type="button" id="draw" aria-haspopup="dialog" aria-label="随机抽取一位王后">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+<rect x="9" y="8" width="22" height="31" rx="3" transform="rotate(-16 20 24)"/>
+<g transform="rotate(12 28 24)"><rect x="17" y="8" width="22" height="31" rx="3" fill="#311b41"/>
+<path d="m22 20 3 3 3-6 3 6 3-3-1.6 7h-9zM24 30h8"/></g></svg>
+<span>随机抽取</span></button><div class="cast-picker" id="cast-picker" role="group" aria-label="选择人物卡片"></div></div><div class="cast-stage"><div class="card-deck" id="cards" role="group" aria-label="人物卡片叠"></div><p class="deck-instructions" id="deck-instructions">左右拖动切换 · 点击卡片查看详情</p></div></div></section>
+<section class="wrap block" id="history-map" aria-labelledby="map-section-title">
+  <div class="heading">
+    <div><p class="eyebrow">TUDOR GEOGRAPHY</p><h2 id="map-section-title">历史地图</h2></div></div>
+  <a class="history-map-preview" href="history-map.html" aria-label="打开欧洲历史地图专页">
+    <img src="maps/europe.svg" width="960" height="560" alt="欧洲地图，从伊比利亚半岛到英格兰与莱茵河流域" loading="lazy">
+    <div class="history-map-preview-label"><span>欧洲历史地图</span><span>查看六处地点与七位人物的出生地</span></div>
+  </a>
+</section>
+<section class="wrap block" id="full-cloud" aria-labelledby="cloud-title">
+  <div class="heading">
+    <div><p class="eyebrow">THE WORDS OF SIX</p><h2 id="cloud-title">全剧词云</h2></div><p id="corpus"></p></div>
+  <div class="cloud-layout">
+  <div id="cloud" class="cloud"></div>
+  <div class="reading-guide" id="reading-guide">
+    <div class="reading-heading">
+      <h3>词云解读</h3>
+      <span id="reading-count"></span>
+    </div>
+    <div id="themes"></div>
+  </div>
+  </div>
+</section>
+<section class="wrap block" id="search">
+  <div class="heading">
+    <div><p class="eyebrow">LYRIC SEARCH</p><h2>歌词检索</h2></div></div><form id="form"><label for="query">英文关键词</label><div class="field"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="例如 queen、love、Henry" required maxlength="60"><button class="cta" type="submit">搜索</button></div></form><p id="status" role="status"></p><div id="results" hidden><div id="word-reading" hidden></div><div class="results-grid"><div class="song-ranks"><h3>歌曲词频排行</h3><table><thead><tr><th scope="col">名次</th><th scope="col">歌曲</th><th scope="col">次数</th></tr></thead><tbody id="ranking"></tbody></table></div><div><h3>歌词出现顺序</h3><ol class="lyrics" id="matches" tabindex="0"></ol></div></div></div></section>
+<section class="wrap block" id="herstory" aria-labelledby="rewrite-title">
+  <div class="heading">
+
+    <div><p class="eyebrow" lang="en">REWRITE HERSTORY</p><h2 id="rewrite-title">如果历史由她书写</h2></div>
+    <a href="herstory.html" class="quiz-start">开始改写 <span aria-hidden="true">→</span></a>
+  </div>
+  <a class="book-stage" href="herstory.html" aria-label="点击麦克风，进入如果历史由她书写">
+    <div class="manuscript" lang="en">
+      <div class="leaf past"><span>HIS STORY</span><i>She was…</i></div>
+      <div class="leaf future"><span>HER STORY</span><i>I am…</i></div>
+      <svg viewBox="0 0 120 210" aria-hidden="true" class="book-mic">
+        <defs>
+          <linearGradient id="metal"><stop stop-color="#381147"/><stop offset=".3" stop-color="#ac63cc"/><stop offset=".56" stop-color="#652c88"/><stop offset="1" stop-color="#230634"/></linearGradient>
+          <linearGradient id="rim"><stop stop-color="#a06727"/><stop offset=".32" stop-color="#fff2b4"/><stop offset="1" stop-color="#cd8a3e"/></linearGradient>
+        </defs>
+        <rect x="51" y="113" width="18" height="76" rx="7" fill="url(#metal)"/>
+        <path d="M21 69V88a39 39 0 0 0 78 0V69" fill="none" stroke="#401553" stroke-width="9" stroke-linecap="round"/>
+        <rect x="31" y="10" width="58" height="103" rx="27" fill="url(#metal)" stroke="url(#rim)" stroke-width="4"/>
+        <path d="M37 37h15m16 0h15M37 48h15m16 0h15M37 59h15m16 0h15M37 70h15m16 0h15" stroke="#220f31" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 78l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM50 136h20v6H50z" fill="url(#rim)"/>
+        <path d="M49 178h22l21 11v7H28v-7z" fill="url(#metal)" stroke="url(#rim)" stroke-width="3"/>
+      </svg>
+    </div>
+    <span>如果她能亲自讲述呢？</span>
+  </a>
+</section>
+<section class="wrap block" id="quiz" aria-labelledby="quiz-title">
+  <div class="heading">
+
+    <div><p class="eyebrow">你是Six中的谁？</p><h2 id="quiz-title">小测试</h2></div>
+    <a class="quiz-start" href="quiz.html">开始测试 <span aria-hidden="true">→</span></a>
+  </div>
+  <img class="quiz-comic" src="photos/Character_Comic_HD.png" width="1885" height="834" loading="lazy" alt="音乐剧 SIX 的六位王后同台演唱插画">
+</section>
+<div class="souvenir" role="group" aria-label="我的 SIX 票根">
+  <div class="ticket-face">
+    <img id="ticket-art" src="photos/Six_Ticekt_HD.png" width="2014" height="781" alt="SIX 音乐剧票根" loading="lazy">
+    <canvas id="ticket-ink" width="2014" height="781" aria-hidden="true"></canvas>
+    <a class="return-ticket" href="#site-content" aria-label="点击 SIX 返回网页顶部" title="返回顶部"></a>
+    <div id="ticket-stub">
+      <button id="ticket-enlarge" type="button" aria-label="放大填写票根" aria-haspopup="dialog"></button>
+      <div id="ticket-fields">
+        <label><span>姓名 · Name</span><input id="ticket-name" type="text" maxlength="36" autocomplete="off"></label>
+        <label><span>剧场 · Venue</span><input id="ticket-venue" type="text" maxlength="46" autocomplete="off"></label>
+        <label><span>日期 · Date</span><input id="ticket-date" type="text" maxlength="16" autocomplete="off"></label>
+        <label><span>时间 · Time</span><input id="ticket-time" type="text" maxlength="12" autocomplete="off"></label>
+        <label><span>区域 · Section</span><input id="ticket-section" type="text" maxlength="16" autocomplete="off"></label>
+        <label><span>座位 · Seat</span><input id="ticket-seat" type="text" maxlength="12" autocomplete="off"></label>
+        <label><span>留言 · Message</span><textarea id="ticket-message" maxlength="140" rows="3" autocomplete="off"></textarea></label>
+      </div>
+    </div>
+  </div>
+  <div class="ticket-actions">
+    <button id="ticket-edit" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M13 21h8"/></svg>填写票根
+    </button>
+    <button id="ticket-save" class="quiz-start" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存为图片
+    </button>
+  </div>
+  <p id="ticket-status" role="status"></p>
+  <dialog id="ticket-dialog" aria-labelledby="ticket-heading">
+    <div class="ticket-dialog-head"><h2 id="ticket-heading">我的 SIX 票根</h2>
+      <button type="button" aria-label="关闭填写窗口" id="ticket-close">×</button>
+    </div>
+    <div id="ticket-editor"></div>
+    <button class="quiz-start" id="ticket-done" type="button">完成填写</button>
+  </dialog>
+</div>
+</main>
+<dialog id="draw-modal" aria-label="抽取王后卡片">
+  <button class="court-close" type="button" aria-label="关闭抽卡">×</button>
+  <div id="drawn" aria-live="polite"></div>
+  <div class="draw-actions"><button type="button" id="again">再抽一次</button><button type="button" id="read-draw" class="cta">查看详情</button></div>
+</dialog>
+</div>
+</body></html>
